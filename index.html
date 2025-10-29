@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Previsões de Futebol 85+</title>
+  <meta name="description" content="Previsões percentuais de jogos de futebol com estatísticas. Ligas e copas mundiais.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "dayjs": "https://esm.sh/dayjs@1.11.11",
+      "dayjs/plugin/utc": "https://esm.sh/dayjs@1.11.11/plugin/utc",
+      "dayjs/plugin/timezone": "https://esm.sh/dayjs@1.11.11/plugin/timezone"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">FP</div>
+        <div class="titles">
+          <h1>Previsões de Futebol 85+</h1>
+          <p class="subtitle">Jogos do dia com estatísticas e percentuais</p>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <label for="date">Data</label>
+          <input type="date" id="date" />
+        </div>
+        <div class="control">
+          <label for="league">Liga/Copa</label>
+          <select id="league">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="minProb">Mín. previsão</label>
+          <input type="range" id="minProb" min="85" max="100" step="1" value="85" />
+          <span id="minProbValue">85%</span>
+        </div>
+        <div class="control search">
+          <label for="search">Pesquisar</label>
+          <input type="search" id="search" placeholder="Equipa, liga..." />
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="summary">
+        <div class="stat">
+          <div class="label">Jogos hoje</div>
+          <div class="value" id="countToday">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Média previsão</div>
+          <div class="value" id="avgProb">—</div>
+        </div>
+        <div class="stat">
+          <div class="label">Maior previsão</div>
+          <div class="value" id="maxProb">—</div>
+        </div>
+      </section>
+
+      <section id="matches" class="matches"></section>
+      <div id="empty" class="empty" hidden>
+        <p>Nenhum jogo encontrado para os filtros selecionados.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="left">
+        <strong>Nota:</strong> Previsões baseadas em estatísticas recentes. Utilize com responsabilidade.
+      </div>
+      <div class="right">
+        Feito com profissionalismo • Tema: Bandeira de Moçambique
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+

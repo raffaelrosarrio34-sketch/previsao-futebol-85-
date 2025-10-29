@@ -1,0 +1,273 @@
+:root {
+  --bg: #ffffff;
+  --text: #0a0a0a;
+  --muted: #666;
+  --card: #fff;
+  --border: #e5e5e5;
+  --accent: #0f6;
+  --good: #0a7f3f;     /* green */
+  --warn: #d89b00;     /* yellow */
+  --danger: #c62828;   /* red */
+  --moz-green: #007a3d;
+  --moz-black: #000000;
+  --moz-red: #d21034;
+  --moz-yellow: #f8d117;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+}
+
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.05), rgba(0,0,0,0.0)),
+    /* Mozambique flag theme as subtle diagonal bands */
+    linear-gradient(160deg, rgba(0,0,0,0.06) 0 10%, transparent 10% 100%),
+    linear-gradient(160deg, var(--moz-green) 0 12%, transparent 12% 100%),
+    linear-gradient(160deg, var(--moz-black) 12% 18%, transparent 18% 100%),
+    linear-gradient(160deg, var(--bg) 18% 100%, var(--bg) 18% 100%),
+    conic-gradient(from 310deg at 10% 40%, var(--moz-red) 0 60deg, transparent 60deg);
+  background-size: cover;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  padding: 24px 20px;
+  backdrop-filter: saturate(1.2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 35% 35%, var(--moz-yellow) 0 10px, transparent 10px),
+    linear-gradient(135deg, var(--moz-red), var(--moz-green));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.titles .subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.control {
+  display: grid;
+  gap: 6px;
+}
+.control label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.control input, .control select {
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 14px;
+  background: #fff;
+  outline: none;
+}
+.control.search input {
+  padding-left: 12px;
+}
+
+.content {
+  padding: 20px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.summary .stat {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.summary .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.summary .value {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.matches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.teams {
+  display: grid;
+  gap: 4px;
+}
+.teams .league {
+  font-size: 12px;
+  color: var(--muted);
+}
+.teams .names {
+  font-size: 16px;
+  font-weight: 700;
+}
+.kickoff {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pred {
+  display: grid;
+  gap: 8px;
+  min-width: 220px;
+}
+.pred .bar {
+  width: 100%;
+  height: 10px;
+  background: #f4f4f4;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.pred .fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms ease;
+  background: linear-gradient(90deg, var(--good), var(--warn));
+}
+.pred .value {
+  font-weight: 700;
+  font-size: 16px;
+}
+.pred .tag {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.metric {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+}
+.metric .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.metric .value {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-size: 12px;
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.empty {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pred { width: 100%; }
+}
+
